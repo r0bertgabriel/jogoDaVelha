@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Um jogo da velha simples, bonito e responsivo para duas pessoas."
+    />
+    <title>Jogo da Velha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro" aria-labelledby="game-title">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <p class="eyebrow">Um clássico para dois</p>
+        <h1 id="game-title">Jogo da<br /><em>Velha.</em></h1>
+        <p class="intro-copy">
+          Três símbolos em linha vencem a rodada.<br />
+          Simples assim — quase sempre.
+        </p>
+
+        <div class="legend" aria-label="Jogadores">
+          <div class="legend-item">
+            <span class="legend-symbol symbol-x" aria-hidden="true">×</span>
+            <span><small>Jogador 1</small><strong>CRUZ</strong></span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-symbol symbol-o" aria-hidden="true"></span>
+            <span><small>Jogador 2</small><strong>CÍRCULO</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-card" aria-label="Partida de jogo da velha">
+        <header class="game-header">
+          <div>
+            <p class="round-label">RODADA <span id="round-number">01</span></p>
+            <div class="status-row">
+              <span class="status-dot" aria-hidden="true"></span>
+              <p id="status" aria-live="polite">
+                Vez de <strong>Jogador 1</strong>
+              </p>
+            </div>
+          </div>
+          <button class="icon-button" id="restart-round" type="button" aria-label="Reiniciar rodada" title="Reiniciar rodada">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="board" id="board" role="grid" aria-label="Tabuleiro">
+          <button class="cell" data-index="0" role="gridcell" aria-label="Casa 1"></button>
+          <button class="cell" data-index="1" role="gridcell" aria-label="Casa 2"></button>
+          <button class="cell" data-index="2" role="gridcell" aria-label="Casa 3"></button>
+          <button class="cell" data-index="3" role="gridcell" aria-label="Casa 4"></button>
+          <button class="cell" data-index="4" role="gridcell" aria-label="Casa 5"></button>
+          <button class="cell" data-index="5" role="gridcell" aria-label="Casa 6"></button>
+          <button class="cell" data-index="6" role="gridcell" aria-label="Casa 7"></button>
+          <button class="cell" data-index="7" role="gridcell" aria-label="Casa 8"></button>
+          <button class="cell" data-index="8" role="gridcell" aria-label="Casa 9"></button>
+        </div>
+
+        <div class="scoreboard" aria-label="Placar">
+          <div class="score score-x">
+            <span class="mini-symbol">×</span>
+            <span><small>JOGADOR 1</small><strong id="score-x">0</strong></span>
+          </div>
+          <div class="score score-draw">
+            <span><small>EMPATES</small><strong id="score-draw">0</strong></span>
+          </div>
+          <div class="score score-o">
+            <span><small>JOGADOR 2</small><strong id="score-o">0</strong></span>
+            <span class="mini-symbol circle"></span>
+          </div>
+        </div>
+
+        <button class="new-game-button" id="new-game" type="button">
+          <span>Nova rodada</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      <span>JOGUE • SORRIA • REPITA</span>
+      <span>FEITO PARA DESAFIAR AMIGOS</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
